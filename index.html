@@ -444,7 +444,7 @@
 
   renderGallery();
   if (location.protocol === 'https:' || location.protocol === 'http:') {
-    fetch('./contenu.json')
+    fetch('./contenu.json?version=' + Math.floor(Date.now() / 60000), {cache: 'no-cache'})
       .then(response => {
         if (!response.ok) throw new Error('Contenu indisponible');
         return response.json();

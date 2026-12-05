@@ -455,7 +455,7 @@
 
   function isPhotoSource(path) {
     return typeof path === 'string' &&
-      (/^photos\/[\w-]+(?:\/[\w-]+)*\.(?:png|webp|jpe?g)$/i.test(path) ||
+      (/^(?:photos\/(?:[\w-]+\/)*)?[\p{L}\p{N}_ -][\p{L}\p{N}_ .,-]*\.(?:png|webp|jpe?g)$/iu.test(path) ||
        /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(path));
   }
 

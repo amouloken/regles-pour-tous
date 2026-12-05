@@ -105,9 +105,6 @@
     #rpt-demo .photo-album{border:1px solid var(--line);border-radius:.85rem;padding:.8rem}
     #rpt-demo .photo-album .entries{margin-bottom:0}
     #rpt-demo .entries p{white-space:pre-wrap;overflow-wrap:anywhere}
-    #rpt-demo .photo-editor{display:grid;gap:.65rem;max-width:34rem;margin-block:1rem}
-    #rpt-demo .photo-editor :is(input,select,textarea){display:block;width:100%;margin-top:.25rem;padding:.55rem;border:1px solid #a47791;border-radius:.45rem;background:white;color:inherit;font:inherit}
-    #rpt-demo .photo-editor button{justify-self:start}
     #rpt-demo [hidden]{display:none!important}
   </style>
   <div class="shell">
@@ -261,22 +258,8 @@
         <h2>Administration de la campagne</h2>
         <p>Connecte-toi à GitHub avec un compte qui a les droits d’écriture sur le dépôt de la campagne. GitHub vérifie ces droits avant toute publication.</p>
         <h3>Ajouter une photo</h3>
-        <form id="photo-editor" class="photo-editor">
-          <label>Photo (JPEG, PNG ou WebP, 5 Mo maximum)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
-          <label>Album<select name="album" required>
-            <option value="">Choisir un album</option>
-            <option value="stands">Stands de sensibilisation</option>
-            <option value="collectes">Collectes de protections</option>
-            <option value="ateliers">Ateliers et jeux</option>
-            <option value="equipe">Équipe organisatrice</option>
-            <option value="autres">Autres photos de la campagne</option>
-          </select></label>
-          <label>Légende<input name="caption" maxlength="120" required></label>
-          <label>Description de la photo<textarea name="description" rows="2" maxlength="600"></textarea></label>
-          <button type="submit" class="pinkbtn">Préparer la publication</button>
-        </form>
-        <p id="photo-editor-status" role="status"></p>
-        <p id="photo-editor-upload" hidden><a class="pinkbtn" href="https://github.com/amouloken/regles-pour-tous/upload/main" target="_blank" rel="noopener noreferrer">Ouvrir GitHub pour publier</a></p>
+        <p>Connecte-toi avec GitHub, choisis une photo et son album, puis publie-la directement.</p>
+        <p><a class="pinkbtn" href="https://regles-sans-tabou-admin.andremouloken.workers.dev/">Ouvrir le formulaire sécurisé</a></p>
         <div class="g2">
           <article class="tile"><h3>Actualités et témoignages</h3><p><a href="https://github.com/amouloken/regles-pour-tous/edit/main/contenu.json">Modifier les publications dans GitHub</a></p></article>
           <article class="tile"><h3>Forum</h3><p>Retrouve les discussions à modérer depuis ton compte GitHub.</p><p><a href="https://github.com/amouloken/regles-pour-tous/discussions">Ouvrir les discussions</a></p></article>
@@ -480,60 +463,6 @@
         document.getElementById('campaign-entries').appendChild(status);
       });
   }
-
-  const photoEditor = document.getElementById('photo-editor');
-  const photoStatus = document.getElementById('photo-editor-status');
-  const uploadLink = document.getElementById('photo-editor-upload');
-  photoEditor.addEventListener('submit', async event => {
-    event.preventDefault();
-    const form = new FormData(photoEditor);
-    const photo = form.get('photo');
-    const title = form.get('caption').trim();
-    if (!title || !['image/jpeg', 'image/png', 'image/webp'].includes(photo.type) || photo.size > 5 * 1024 * 1024) {
-      photoStatus.textContent = 'Saisis une légende et choisis une image JPEG, PNG ou WebP de 5 Mo maximum.';
-      return;
-    }
-
-    const button = photoEditor.querySelector('button');
-    button.disabled = true;
-    uploadLink.hidden = true;
-    photoStatus.textContent = 'Préparation de la photo et récupération des publications existantes…';
-    try {
-      const currentUrl = 'https://raw.githubusercontent.com/amouloken/regles-pour-tous/main/contenu.json?v=' + Date.now();
-      const response = await fetch(currentUrl, {cache: 'no-store'});
-      if (!response.ok) throw new Error('Publications indisponibles');
-      const current = await response.json();
-      if (!Array.isArray(current)) throw new Error('Publications invalides');
-      const bitmap = await createImageBitmap(photo);
-      const canvas = document.createElement('canvas');
-      const ratio = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height));
-      canvas.width = Math.max(1, Math.round(bitmap.width * ratio));
-      canvas.height = Math.max(1, Math.round(bitmap.height * ratio));
-      const context = canvas.getContext('2d');
-      context.fillStyle = '#fff';
-      context.fillRect(0, 0, canvas.width, canvas.height);
-      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-      bitmap.close();
-      current.push({kind: 'photo', album: form.get('album'), title,
-        body: form.get('description').trim(), image: canvas.toDataURL('image/jpeg', .82), published: true});
-      const file = new Blob([JSON.stringify(current, null, 2) + '\n'], {type: 'application/json'});
-      if (file.size > 20 * 1024 * 1024) throw new Error('Fichier trop volumineux');
-      const url = URL.createObjectURL(file);
-      const download = document.createElement('a');
-      download.href = url;
-      download.download = 'contenu.json';
-      download.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      photoStatus.textContent = 'Fichier préparé. Dans GitHub, dépose le fichier téléchargé sous le nom contenu.json, puis clique sur Commit changes. Publie cette photo avant d’en préparer une autre.';
-      uploadLink.hidden = false;
-    } catch (error) {
-      photoStatus.textContent = error.message === 'Fichier trop volumineux'
-        ? 'La galerie est trop volumineuse pour cet envoi.'
-        : 'Impossible de préparer la publication. Vérifie la photo et réessaie.';
-    } finally {
-      button.disabled = false;
-    }
-  });
 })();  </script>
 </div>
 </body>

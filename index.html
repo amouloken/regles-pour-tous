@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#552344">
+<meta name="description" content="Campagne étudiante de sensibilisation à la précarité menstruelle : protections, ressources et quiz.">
+<title>Règles pour Tous · Campagne étudiante</title>
+</head>
+<body>
+
+<div id="rpt-demo" class="w-full text-base">
+  <style>
+    #rpt-demo{font-family:inherit;color:var(--viz-text);--berry:#78345f;--pink:#b55282;--soft:#f9edf3;--line:var(--viz-border);--muted:var(--viz-muted)}
+    #rpt-demo *{box-sizing:border-box}
+    #rpt-demo .shell{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--viz-card)}
+    #rpt-demo header{background:linear-gradient(115deg,#662b55,#a34c79);color:#fff;padding:19px}
+    #rpt-demo header .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    #rpt-demo .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.4px}
+    #rpt-demo .brandmark{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:#ffffff24;font-size:20px}
+    #rpt-demo .eyebrow{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;opacity:.85}
+    #rpt-demo .hero{padding:36px 2px 22px;max-width:620px}
+    #rpt-demo .hero h1{font-size:clamp(28px,5vw,43px);font-weight:850;line-height:1.08;letter-spacing:-1px;margin:12px 0}
+    #rpt-demo .hero p{font-size:14px;max-width:480px;line-height:1.6;opacity:.92}
+    #rpt-demo .nav{display:flex;overflow-x:auto;gap:6px;padding:12px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+    #rpt-demo button{font:inherit;cursor:pointer}
+    #rpt-demo .navbtn{border:0;background:transparent;color:var(--viz-text);padding:10px 12px;border-radius:10px;white-space:nowrap;font-size:12px;font-weight:650}
+    #rpt-demo .navbtn.active{background:var(--soft);color:#692647}
+    #rpt-demo .content{padding:22px;min-height:320px}
+    #rpt-demo section[hidden]{display:none}
+    #rpt-demo h2{font-size:23px;font-weight:800;letter-spacing:-.5px;margin:0 0 7px}
+    #rpt-demo h3{font-size:15px;font-weight:750;margin:0 0 6px}
+    #rpt-demo p{line-height:1.6}
+    #rpt-demo .sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+    #rpt-demo .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #rpt-demo .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+    #rpt-demo .tile{border:1px solid var(--line);border-radius:13px;padding:16px;background:var(--viz-panel);min-width:0}
+    #rpt-demo .tile p{font-size:12px;color:var(--muted);margin:4px 0}
+    #rpt-demo .tile .emoji{font-size:27px;margin-bottom:9px}
+    #rpt-demo .pinkbtn{background:var(--berry);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:750;font-size:13px}
+    #rpt-demo .outlinebtn{background:transparent;color:var(--berry);border:1px solid #c78da8;border-radius:10px;padding:10px 13px;font-weight:700;font-size:12px}
+    #rpt-demo .hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+    #rpt-demo .hero-actions .pinkbtn{background:#fff;color:#6b2850}
+    #rpt-demo .hero-actions .outlinebtn{border-color:#ffffff75;color:white}
+    #rpt-demo .metric{font-size:24px;font-weight:850;letter-spacing:-1px}
+    #rpt-demo .feature{background:var(--soft);color:#53233b;padding:17px;border-radius:12px;margin:13px 0}
+    #rpt-demo .feature p{font-size:13px;margin:5px 0 0}
+    #rpt-demo .photo{height:130px;border-radius:11px;background:linear-gradient(145deg,#efd7e4,#f8f0f3);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#8c4d6c;border:1px dashed #d4a9bd}
+    #rpt-demo .photo span:first-child{font-size:30px}
+    #rpt-demo .photo span:last-child{font-size:11px;font-weight:650}
+    #rpt-demo .cardphoto{font-size:12px;color:var(--muted);margin-top:7px}
+    #rpt-demo a{color:var(--pink);text-decoration:underline;text-underline-offset:2px}
+    #rpt-demo .reslink{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:var(--viz-text);border:1px solid var(--line);padding:13px;border-radius:11px;font-size:13px;margin:9px 0}
+    #rpt-demo .reslink strong{display:block;color:var(--viz-text)}
+    #rpt-demo .reslink small{display:block;color:var(--muted);margin-top:3px}
+    #rpt-demo .answer{width:100%;display:block;text-align:left;background:var(--viz-panel);border:1px solid var(--line);border-radius:11px;padding:13px;margin:8px 0;color:var(--viz-text);font-size:13px}
+    #rpt-demo .answer.selected{border:2px solid #ad527d;background:var(--soft);color:#582642}
+    #rpt-demo .feedback{padding:12px;background:var(--soft);color:#582642;border-radius:10px;font-size:13px;margin-top:10px;line-height:1.5}
+    #rpt-demo .prog{height:6px;border-radius:10px;background:var(--viz-panel);overflow:hidden;margin:12px 0 20px}
+    #rpt-demo .prog>div{height:100%;background:#a44c7e;transition:width .25s}
+    #rpt-demo .notice{font-size:11px;line-height:1.5;color:var(--muted)}
+    #rpt-demo .steps{border-left:2px solid #dcafc5;margin-left:12px;padding-left:17px}
+    #rpt-demo .steps>div{margin:0 0 18px;position:relative;font-size:13px}
+    #rpt-demo .steps>div:before{content:"";position:absolute;left:-23px;top:3px;width:10px;height:10px;border-radius:50%;background:#a64d7c}
+    #rpt-demo footer{border-top:1px solid var(--line);padding:15px 20px;display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:11px}
+    #rpt-demo .quizhide{display:none}
+    @media(max-width:520px){#rpt-demo .g3{grid-template-columns:repeat(2,minmax(0,1fr))}#rpt-demo .content{padding:14px}#rpt-demo .hero{padding-top:27px}#rpt-demo .g2{gap:8px}#rpt-demo .tile{padding:12px}}
+  
+    :root{color-scheme:light;--viz-text:#2f1826;--viz-border:#e8ccd9;--viz-muted:#644959;--viz-card:#fff;--viz-panel:#fff8fb;font:100%/1.5 system-ui,sans-serif}
+    body{margin:0;background:#f8edf3;padding:clamp(.65rem,3vw,2rem)}
+    #rpt-demo{max-width:68rem;margin:auto}
+    #rpt-demo header{padding:clamp(1rem,4vw,2.5rem);background:radial-gradient(ellipse at 100% 0%,#a84e7d,transparent 65%),#552344}
+    #rpt-demo .hero{max-width:44rem}
+    #rpt-demo .hero h1{font-size:clamp(2rem,6vw,4rem);line-height:1.04}
+    #rpt-demo .hero p,#rpt-demo .sub,#rpt-demo .tile p,#rpt-demo .feature p,#rpt-demo .answer,#rpt-demo .feedback{font-size:1rem}
+    #rpt-demo h2{font-size:clamp(1.5rem,4vw,2.2rem)}
+    #rpt-demo h3{font-size:1.12rem}
+    #rpt-demo .nav{flex-wrap:wrap}
+    #rpt-demo a{color:#80365f}
+    #rpt-demo .navbtn,#rpt-demo .pinkbtn,#rpt-demo .outlinebtn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:.92rem}
+    #rpt-demo .pinkbtn{color:white}
+    #rpt-demo .hero-actions .pinkbtn{color:#6b2850}
+    #rpt-demo .hero-actions .outlinebtn{color:white}
+    #rpt-demo a.tile{text-decoration:none;display:block}
+    #rpt-demo :focus-visible{outline:3px solid #aa5a04;outline-offset:3px}
+    #rpt-demo header :focus-visible{outline-color:#fff}
+    #rpt-demo .content{padding:clamp(1rem,4vw,2.5rem)}
+    #rpt-demo footer{flex-wrap:wrap}
+    #rpt-demo .content>section+section{margin-top:1.5rem}
+    #rpt-demo .enhanced>section{margin-top:0!important}
+    #rpt-demo textarea{display:block;width:100%;margin-top:.65rem;font:inherit;padding:.6rem;resize:vertical}
+    @media(max-width:560px){#rpt-demo .g2,#rpt-demo .g3{grid-template-columns:1fr}}
+    body{padding:0}
+    #rpt-demo{max-width:660px}
+    #rpt-demo .shell{min-height:100dvh;border:0;border-radius:0;padding-bottom:calc(116px + env(safe-area-inset-bottom));box-shadow:0 12px 55px #55234417}
+    #rpt-demo .nav{position:fixed;z-index:2;inset:auto 0 0;margin-inline:auto;width:min(660px,100%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:5px 5px calc(5px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -4px 20px #55234414}
+    #rpt-demo .navbtn{min-width:0;min-height:48px;display:grid;justify-items:center;align-content:center;gap:2px;white-space:normal;text-align:center;padding:3px 1px;font-size:.73rem;line-height:1.15;overflow-wrap:anywhere}
+    #rpt-demo .navbtn span{font-size:1.15rem;line-height:1}
+    #rpt-demo .hero{padding-block:1.3rem .2rem}
+    #rpt-demo .hero h1{font-size:clamp(1.7rem,5vw,2.7rem)}
+    #rpt-demo .tile{background:white;box-shadow:0 3px 14px #5523440d}
+    html{scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+    #rpt-demo .entries{display:grid;gap:.7rem;margin-block:1rem}
+    #rpt-demo .entries img{display:block;width:100%;max-height:24rem;object-fit:contain;background:#f9edf3;border-radius:.55rem}
+    #rpt-demo .photo-album{border:1px solid var(--line);border-radius:.85rem;padding:.8rem}
+    #rpt-demo .photo-album .entries{margin-bottom:0}
+    #rpt-demo .entries p{white-space:pre-wrap;overflow-wrap:anywhere}
+    #rpt-demo [hidden]{display:none!important}
+  </style>
+  <div class="shell">
+    <header>
+      <div class="top">
+        <div class="brand"><div class="brandmark">✿</div><div>Règles pour Tous</div></div>
+        <span class="eyebrow">BES 2</span>
+      </div>
+      <div class="hero">
+        <div class="eyebrow">Campagne de sensibilisation étudiante</div>
+        <h1>Des règles sans précarité.<br>Une dignité pour tous.</h1>
+        <p>Comprendre, sensibiliser et agir ensemble pour que chaque personne puisse vivre ses menstruations dignement.</p>
+        <div class="hero-actions">
+          <a class="pinkbtn" href="#comprendre" data-go="comprendre">Découvrir la campagne</a>
+          <a class="outlinebtn" href="#participer" data-go="participer">Participer ♡</a>
+        </div>
+      </div>
+    </header>
+    <nav class="nav" aria-label="Navigation du site">
+      <a class="navbtn active" href="#accueil" data-go="accueil"><span aria-hidden="true">⌂</span>Accueil</a>
+      <a class="navbtn" href="#comprendre" data-go="comprendre"><span aria-hidden="true">📖</span>Comprendre</a>
+      <a class="navbtn" href="#outils" data-go="outils"><span aria-hidden="true">▶</span>Protections</a>
+      <a class="navbtn" href="#photos" data-go="photos"><span aria-hidden="true">📷</span>Photos</a>
+      <a class="navbtn" href="#quiz" data-go="quiz"><span aria-hidden="true">🎲</span>Quiz</a>
+      <a class="navbtn" href="#participer" data-go="participer"><span aria-hidden="true">♡</span>Participer</a>
+      <a class="navbtn" href="#aide" data-go="aide"><span aria-hidden="true">?</span>Trouver de l’aide</a>
+      <a class="navbtn" href="#projet" data-go="projet"><span aria-hidden="true">✿</span>Notre projet</a>
+      <a class="navbtn" href="#forum" data-go="forum"><span aria-hidden="true">💬</span>Forum</a>
+      <a class="navbtn" href="#ressources" data-go="ressources"><span aria-hidden="true">▤</span>Ressources</a>
+    </nav>
+    <main class="content" id="contenu">
+      <section id="accueil" data-page="accueil">
+        <h2>Ensemble, changeons les règles.</h2>
+        <p class="sub">Une campagne pour informer, ouvrir le dialogue et favoriser l'accès aux protections menstruelles.</p>
+        <div class="g3">
+          <div class="tile"><div class="emoji">📚</div><h3>S'informer</h3><p>Comprendre les règles et la précarité menstruelle.</p></div>
+          <div class="tile"><div class="emoji">💬</div><h3>Échanger</h3><p>Briser les tabous, sans jugement.</p></div>
+          <div class="tile"><div class="emoji">🤝</div><h3>Agir</h3><p>Participer aux collectes solidaires.</p></div>
+        </div>
+        <div class="feature"><strong>Notre message</strong><p>Avoir ses règles ne devrait jamais obliger une personne à choisir entre une protection et un repas.</p></div>
+        <h3>Explore le site</h3>
+        <div class="g2">
+          <a class="tile" href="#outils" data-go="outils" style="text-align:left;color:var(--viz-text)"><div class="emoji">🩸</div><strong>Découvrir les protections</strong><p>Quatre types et leurs usages.</p></a>
+          <a class="tile" href="#quiz" data-go="quiz" style="text-align:left;color:var(--viz-text)"><div class="emoji">🎲</div><strong>Tester ses connaissances</strong><p>Petit quiz interactif.</p></a>
+        </div>
+      </section>
+      <section id="comprendre" data-page="comprendre">
+        <h2>Comprendre la précarité menstruelle</h2>
+        <p class="sub">Ce problème est bien plus large que le manque d'argent.</p>
+        <div class="g2">
+          <div class="tile"><div class="emoji">💶</div><h3>Économique</h3><p>Ne pas pouvoir acheter assez de protections.</p></div>
+          <div class="tile"><div class="emoji">🚰</div><h3>Sanitaire</h3><p>Manquer d'eau, de toilettes et d'un lieu adapté.</p></div>
+          <div class="tile"><div class="emoji">📖</div><h3>Éducative</h3><p>Manquer d'information et parfois s'absenter des cours.</p></div>
+          <div class="tile"><div class="emoji">🫶</div><h3>Sociale et psychologique</h3><p>Vivre de la honte, du stress ou des tabous.</p></div>
+        </div>
+        <div class="feature"><strong>Le savais-tu ?</strong><p>Une personne peut avoir un logement, étudier ou travailler et rencontrer malgré tout des difficultés pour se procurer des protections menstruelles.</p></div>
+        <a class="pinkbtn" href="#quiz" data-go="quiz">Tester mes connaissances</a>
+      </section>
+      <section id="outils" data-page="outils">
+        <h2>Protections et tutoriels</h2>
+        <p class="sub">Découvre les protections menstruelles et leurs conditions d'utilisation. Chaque fiche mène à une recherche ciblée de tutoriels sur YouTube. Une connexion Internet est nécessaire pour ouvrir les vidéos.</p>
+        <div class="g2">
+          <div class="tile"><div class="emoji">🌸</div><h3>Serviette hygiénique</h3><p>Protection externe absorbante, jetable ou lavable selon le modèle.</p><a href="https://www.youtube.com/results?search_query=tutoriel+utilisation+serviette+hygi%C3%A9nique" target="_blank" rel="noopener noreferrer">Rechercher des tutoriels sur YouTube ↗</a></div>
+          <div class="tile"><div class="emoji">🧴</div><h3>Tampon</h3><p>Protection interne absorbante. Respecter les consignes de durée et d'hygiène.</p><a href="https://www.youtube.com/results?search_query=tutoriel+utilisation+tampon+menstruel+sant%C3%A9" target="_blank" rel="noopener noreferrer">Rechercher des tutoriels sur YouTube ↗</a></div>
+          <div class="tile"><div class="emoji">🥤</div><h3>Coupe menstruelle</h3><p>Coupe souple réutilisable. Nécessite des conditions d'entretien adaptées.</p><a href="https://www.youtube.com/results?search_query=comment+utiliser+coupe+menstruelle+tutoriel+sant%C3%A9" target="_blank" rel="noopener noreferrer">Rechercher des tutoriels sur YouTube ↗</a></div>
+          <div class="tile"><div class="emoji">🩲</div><h3>Culotte menstruelle</h3><p>Sous-vêtement absorbant lavable. Nécessite un lavage et un séchage adaptés.</p><a href="https://www.youtube.com/results?search_query=culotte+menstruelle+comment+utiliser+entretenir" target="_blank" rel="noopener noreferrer">Rechercher des tutoriels sur YouTube ↗</a></div>
+        </div>
+        <p><a href="https://www.youtube.com/watch?v=D_XBRtP7dxU" target="_blank" rel="noopener noreferrer">Voir le panorama des protections avec la gynécologue Marie-Laure Brival (Médecine TV)</a></p>
+        <div class="feature"><strong>Choisir une protection</strong><p>Il n'existe pas une protection idéale pour tout le monde. Le choix dépend du confort, du flux, des préférences et de l'accès à l'eau et aux sanitaires.</p></div>
+      </section>
+      <section id="photos" data-page="photos">
+        <h2>La campagne en images</h2>
+        <p class="sub">Retrouve les photos, les actualités et les témoignages de la campagne. Pour contribuer, consulte <a href="#participer" data-go="participer">Participer et donner</a>.</p>
+        <div class="g2">
+          <div class="photo-album" data-album="stands"><h3>Stands de sensibilisation</h3><div class="entries"><p>Les photos seront ajoutées ici.</p></div></div>
+          <div class="photo-album" data-album="collectes"><h3>Collectes de protections</h3><div class="entries"><p>Les photos seront ajoutées ici.</p></div></div>
+          <div class="photo-album" data-album="ateliers"><h3>Ateliers et jeux</h3><div class="entries"><p>Les photos seront ajoutées ici.</p></div></div>
+          <div class="photo-album" data-album="equipe"><h3>Équipe organisatrice</h3><div class="entries"><p>Les photos seront ajoutées ici.</p></div></div>
+          <div class="photo-album" data-album="autres" hidden><h3>Autres photos de la campagne</h3><div class="entries"></div></div>
+        </div>
+        <div id="campaign-entries" class="entries"></div>
+
+      </section>
+      <section id="quiz" data-page="quiz">
+        <h2>Quiz · Connais-tu les règles ?</h2>
+        <p class="sub">Un petit jeu pour apprendre sans jugement.</p>
+        <noscript>Ouvre ce fichier dans un navigateur avec JavaScript activé pour jouer.</noscript><div id="rpt-quizbox" hidden><div class="eyebrow" style="color:var(--pink)" id="rpt-counter">Question 1 sur 4</div><div class="prog"><div id="rpt-progress" style="width:25%"></div></div><h3 id="rpt-question" tabindex="-1"></h3><div id="rpt-answers"></div><div id="rpt-feedback" aria-live="polite"></div><button type="button" class="pinkbtn" id="rpt-next" style="margin-top:14px;display:none">Suivant →</button></div>
+      </section>
+      <section id="participer" data-page="participer">
+        <h2>Participer à la campagne</h2>
+        <p class="sub">Chaque contribution peut aider à réduire la précarité menstruelle.</p>
+        <div class="feature"><strong>📅 Prochaines collectes</strong><p>Dates et lieux à confirmer par l'équipe étudiante et les établissements CPFB / IPFC.</p></div>
+        <div class="steps">
+          <div><strong>1. Se renseigner</strong><p>Consulter les dates et les lieux de dépôt une fois confirmés.</p></div>
+          <div><strong>2. Préparer un don</strong><p>Privilégier des protections neuves, en emballage intact, selon les besoins annoncés.</p></div>
+          <div><strong>3. Déposer ou participer</strong><p>Venir aux stands, contribuer ou échanger avec les étudiants organisateurs.</p></div>
+        </div>
+        <div class="tile"><h3>Tu souhaites soutenir la campagne ?</h3><p>Tu peux déjà partager l'initiative avec ton entourage. Les coordonnées de collecte seront ajoutées après validation.</p><label for="rpt-message">Message à partager avec le fichier</label><textarea id="rpt-message" rows="3" readonly>Découvre « Règles pour Tous », une campagne étudiante contre la précarité menstruelle. Le site propose des ressources, un quiz et un forum.</textarea><button type="button" id="rpt-share" class="outlinebtn" hidden>Copier le message</button><div id="rpt-copymsg" class="notice" aria-live="polite" style="margin-top:8px"></div></div>
+      </section>
+      <section id="aide" data-page="aide">
+        <h2>Ressources et aide</h2>
+        <p class="sub">Des pistes pour demander de l'aide ou approfondir ses connaissances.</p>
+        <a class="reslink" href="https://www.bruzelle.be/fr/" target="_blank" rel="noopener noreferrer"><span><strong>BruZelle</strong><small>Association engagée contre la précarité menstruelle</small></span><span>↗</span></a>
+        <a class="reslink" href="https://www.loveattitude.be/" target="_blank" rel="noopener noreferrer"><span><strong>Love Attitude</strong><small>Informations et centres de planning familial en Belgique francophone</small></span><span>↗</span></a>
+        <div class="feature"><strong>Des protections gratuites près de toi ?</strong><p>Une carte des distributeurs et points d'aide vérifiés pourra être ajoutée après confirmation des lieux, des horaires et des conditions d'accès.</p></div>
+        <p class="notice">Ce site est un support d'information et ne remplace pas un avis médical. Pour une question de santé, adresse-toi à un professionnel compétent.</p>
+      </section>
+      <section id="projet" data-page="projet">
+        <h2>Notre projet étudiant</h2>
+        <p class="sub">Une démarche d'éducation à la santé conçue dans le cadre du bachelier éducateur spécialisé.</p>
+        <div class="g2">
+          <div class="tile"><div class="emoji">🗂️</div><h3>Dispositif</h3><p>Organiser stands, affiches et collectes.</p></div>
+          <div class="tile"><div class="emoji">🎓</div><h3>Formation</h3><p>Maîtriser les connaissances et outils.</p></div>
+          <div class="tile"><div class="emoji">🗣️</div><h3>Parole</h3><p>Créer un dialogue ouvert et sans jugement.</p></div>
+          <div class="tile"><div class="emoji">❤️</div><h3>Valeurs</h3><p>Défendre dignité, équité et solidarité.</p></div>
+        </div>
+        <div class="feature"><strong>Un projet vivant</strong><p>Cette première version pourra accueillir les réalisations des étudiants, les résultats des récoltes, les partenaires confirmés et des supports pédagogiques pour les futures promotions.</p></div>
+        <p class="notice">Démo étudiante non officielle. Aucun partenariat ni événement scolaire n'est annoncé comme confirmé.</p>
+      </section>
+      <section id="ressources" data-page="ressources">
+        <h2>Vidéos et ressources</h2>
+        <div class="g2">
+          <article class="tile"><h3>Comprendre les règles et le cycle</h3>
+            <p><a href="https://www.youtube.com/watch?v=N3qLEtjaSxE">Comment fonctionnent les règles ? — Lumni</a></p>
+            <p><a href="https://www.youtube.com/watch?v=sMPIZm48h1M">Le sang menstruel — Lumni</a></p>
+          </article>
+          <article class="tile"><h3>Choisir et utiliser une protection</h3>
+            <p><a href="https://www.youtube.com/watch?v=D_XBRtP7dxU">Panorama des protections — Médecine TV</a></p>
+            <p><a href="https://www.ameli.fr/assure/sante/themes/regles-et-protections-intimes/protections-intimes-periodiques-comment-les-utiliser-en-toute-securite">Utiliser les protections en toute sécurité — Assurance Maladie</a></p>
+            <p><a href="#outils" data-go="outils">Tutoriels par type de protection</a></p>
+          </article>
+          <article class="tile"><h3>Précarité menstruelle en Belgique</h3>
+            <p><a href="https://www.youtube.com/watch?v=D9D9TIO1_Rw">Protections hygiéniques : où en est la gratuité ? — RTBF</a></p>
+            <p><a href="https://www.bruzelle.be/fr/notre-action/sensibilisation/">Sensibilisation et ateliers — BruZelle</a></p>
+            <p><a href="https://www.bruzelle.be/wp-content/uploads/2026/10/MEN-Boite-a-outils-deducation-menstruelle.pdf">Boîte à outils d’éducation menstruelle — BruZelle (PDF)</a></p>
+          </article>
+          <article class="tile"><h3>Trouver de l’aide et en parler</h3>
+            <p><a href="https://www.loveattitude.be/">Trouver un centre de planning familial — Love Attitude</a></p>
+            <p><a href="https://www.ameli.fr/assure/sante/themes/regles-douloureuses/douleurs-regles">Comprendre les douleurs de règles — Assurance Maladie</a></p>
+            <p><a href="https://sante.site.ulb.be/fr/navigation/activites-sante-bienetre/agenda-des-activites-sante/protections-menstruelles-a-lulb">Points de distribution sur les campus — ULB Santé</a></p>
+          </article>
+        </div>
+      </section>
+      <section id="forum" data-page="forum">
+        <h2>Forum de la campagne</h2>
+        <p>Pose une question, propose une idée pour une collecte ou partage une ressource. Le forum utilise GitHub Discussions. Un compte GitHub est nécessaire pour écrire.</p>
+        <p>Les échanges sont publics. Garde tes coordonnées et tes informations de santé pour un échange privé avec un professionnel. Respecte les personnes et signale les propos déplacés.</p>
+        <p><a class="pinkbtn" href="https://github.com/amouloken/regles-pour-tous/discussions">Accéder aux discussions</a></p>
+      </section>
+    </main>
+    <footer><span>✿ Règles pour Tous</span><span>Éducation à la santé · BES 2</span></footer>
+  </div>
+  <script id="campaign-content" type="application/json">[]</script>
+  <script>
+
+(() => {
+  const root = document.getElementById('rpt-demo');
+  const pages = Array.from(root.querySelectorAll('section[data-page]'));
+  const links = Array.from(root.querySelectorAll('.navbtn'));
+  function show() {
+    const page = pages.find(section => '#' + section.id === location.hash) || pages[0];
+    pages.forEach(section => { section.hidden = section !== page; });
+    links.forEach(link => {
+      const current = link.dataset.go === page.id;
+      link.classList.toggle('active', current);
+      if (current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    return page;
+  }
+  root.querySelector('main').classList.add('enhanced');
+  show();
+  window.addEventListener('hashchange', show);
+  root.querySelectorAll('[data-go]').forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) location.hash = link.hash;
+    const heading = show().querySelector('h2');
+    heading.tabIndex = -1;
+    heading.focus();
+  }));
+
+  const quiz=[
+        {q:"La précarité menstruelle touche uniquement les personnes sans abri.",a:["Vrai","Faux"],correct:1,why:"Elle peut aussi concerner des personnes qui étudient, travaillent ou disposent d'un logement."},
+        {q:"Que faut-il pour utiliser confortablement une coupe menstruelle réutilisable ?",a:["Un accès adapté à l'eau et à l'hygiène","Aucun entretien","Un accès à Internet"],correct:0,why:"Son utilisation implique des conditions de nettoyage et d'entretien adaptées."},
+        {q:"Quelle solution est la plus pertinente pour sensibiliser ?",a:["Imposer un discours","Informer et faire participer le public","Distribuer sans expliquer"],correct:1,why:"Une approche participative permet de mieux comprendre les besoins et de renforcer le pouvoir d'agir."},
+        {q:"Pourquoi faut-il éviter de juger les personnes concernées ?",a:["Parce que la précarité est toujours visible","Parce que chacun a des conditions de vie différentes","Parce que les menstruations sont rares"],correct:1,why:"Les difficultés économiques, sociales, éducatives et sanitaires peuvent se cumuler."}
+      ];
+  const counter = document.getElementById('rpt-counter');
+  const progress = document.getElementById('rpt-progress');
+  const question = document.getElementById('rpt-question');
+  const answers = document.getElementById('rpt-answers');
+  const feedback = document.getElementById('rpt-feedback');
+  const next = document.getElementById('rpt-next');
+  const quizBox = document.getElementById('rpt-quizbox');
+  let index = 0;
+  let points = 0;
+  let finished = false;
+
+  function draw() {
+    const item = quiz[index];
+    counter.textContent = 'Question ' + (index + 1) + ' sur ' + quiz.length;
+    progress.style.width = ((index + 1) / quiz.length * 100) + '%';
+    question.textContent = item.q;
+    answers.replaceChildren();
+    feedback.replaceChildren();
+    next.style.display = 'none';
+    item.a.forEach((label, option) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'answer';
+      button.textContent = label;
+      button.addEventListener('click', () => {
+        if (button.disabled) return;
+        const correct = option === item.correct;
+        if (correct) points++;
+        Array.from(answers.children).forEach((choice, position) => {
+          choice.disabled = true;
+          choice.classList.toggle('selected', position === option);
+        });
+        const explanation = document.createElement('p');
+        explanation.className = 'feedback';
+        explanation.textContent = (correct ? 'Bonne réponse. ' : 'Bonne réponse · ' + item.a[item.correct] + '. ') + item.why;
+        feedback.appendChild(explanation);
+        next.textContent = index === quiz.length - 1 ? 'Voir mon résultat' : 'Question suivante';
+        next.style.display = 'inline-flex';
+        next.focus();
+      });
+      answers.appendChild(button);
+    });
+  }
+
+  next.addEventListener('click', () => {
+    if (finished) {
+      index = 0;
+      points = 0;
+      finished = false;
+      draw();
+    } else if (index < quiz.length - 1) {
+      index++;
+      draw();
+    } else {
+      finished = true;
+      counter.textContent = 'Quiz terminé';
+      question.textContent = 'Ton score · ' + points + ' / ' + quiz.length;
+      answers.replaceChildren();
+      feedback.replaceChildren();
+      next.textContent = 'Rejouer';
+    }
+    question.focus();
+  });
+  draw();
+  quizBox.hidden = false;
+
+  const share = document.getElementById('rpt-share');
+  const message = document.getElementById('rpt-message');
+  const status = document.getElementById('rpt-copymsg');
+  if (location.protocol === 'https:') message.value += '\n' + new URL('./', location.href).href;
+  share.hidden = false;
+  share.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(message.value);
+      status.textContent = 'Message copié. Tu peux le coller dans WhatsApp.';
+    } catch {
+      message.focus();
+      message.select();
+      status.textContent = 'Message sélectionné. Copie-le avec le menu de ton appareil.';
+    }
+  });
+  const content = document.getElementById('campaign-content');
+  const labels = {event: 'Actualités et événements', comment: 'Commentaires et témoignages'};
+  let entries = JSON.parse(content.textContent);
+
+  function makeCard(entry, headingLevel = 'h3') {
+    const card = document.createElement('article');
+    card.className = 'tile';
+    const title = document.createElement(headingLevel);
+    title.textContent = entry.title;
+    card.appendChild(title);
+    if (entry.image) {
+      const photo = document.createElement('img');
+      photo.src = entry.image;
+      photo.alt = entry.body || entry.title;
+      photo.loading = 'lazy';
+      card.appendChild(photo);
+    }
+    if (entry.body) {
+      const description = document.createElement('p');
+      description.textContent = entry.body;
+      card.appendChild(description);
+    }
+    return card;
+  }
+
+  function renderGallery() {
+    const gallery = document.getElementById('campaign-entries');
+    gallery.replaceChildren();
+    const published = entries.filter(entry => entry.published);
+    document.querySelectorAll('[data-album]').forEach(album => {
+      const key = album.dataset.album;
+      const photos = published.filter(entry => entry.kind === 'photo' && (entry.album || 'autres') === key);
+      album.hidden = key === 'autres' && !photos.length;
+      const container = album.querySelector('.entries');
+      if (photos.length) container.replaceChildren(...photos.map(entry => makeCard(entry, 'h4')));
+      else {
+        const empty = document.createElement('p');
+        empty.textContent = 'Les photos seront ajoutées ici.';
+        container.replaceChildren(empty);
+      }
+    });
+    Object.entries(labels).forEach(([kind, label]) => {
+      const group = published.filter(entry => entry.kind === kind);
+      if (!group.length) return;
+      const heading = document.createElement('h3');
+      heading.textContent = label;
+      gallery.append(heading, ...group.map(entry => makeCard(entry)));
+    });
+  }
+
+  renderGallery();
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    fetch('./contenu.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Contenu indisponible');
+        return response.json();
+      })
+      .then(data => {
+        if (!Array.isArray(data)) throw new Error('Format invalide');
+        entries = data.filter(entry => entry && entry.published === true &&
+          typeof entry.title === 'string' && typeof entry.body === 'string' &&
+          (entry.kind === 'event' || entry.kind === 'comment' ||
+            (entry.kind === 'photo' && typeof entry.image === 'string' &&
+             /^photos\/[\w-]+(?:\/[\w-]+)*\.(?:png|webp|jpe?g)$/i.test(entry.image))));
+        renderGallery();
+      })
+      .catch(() => {
+        const status = document.createElement('p');
+        status.textContent = 'Les publications de la campagne sont momentanément indisponibles.';
+        document.getElementById('campaign-entries').appendChild(status);
+      });
+  }
+})();  </script>
+</div>
+</body>
+</html>
+
+

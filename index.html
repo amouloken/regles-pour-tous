@@ -105,6 +105,7 @@
     #rpt-demo .photo-album{border:1px solid var(--line);border-radius:.85rem;padding:.8rem}
     #rpt-demo .photo-album .entries{margin-bottom:0}
     #rpt-demo .entries p{white-space:pre-wrap;overflow-wrap:anywhere}
+    #rpt-demo .menu-intro{white-space:pre-wrap;overflow-wrap:anywhere}
     #rpt-demo [hidden]{display:none!important}
   </style>
   <div class="shell">
@@ -442,6 +443,35 @@
        /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(path));
   }
 
+  function renderMenuUpdates(data) {
+    const editable = new Set(['accueil', 'comprendre', 'outils', 'photos', 'quiz', 'participer', 'aide', 'projet', 'ressources', 'forum']);
+    data.forEach(entry => {
+      if (entry?.kind !== 'menu' || !editable.has(entry.menu)) return;
+      const section = document.getElementById(entry.menu);
+      const heading = section.querySelector('h2');
+      if (typeof entry.title === 'string' && entry.title) heading.textContent = entry.title;
+      let intro = section.querySelector(':scope > p');
+      if (typeof entry.body === 'string' && entry.body) {
+        if (!intro) {
+          intro = document.createElement('p');
+          heading.after(intro);
+        }
+        intro.classList.add('sub', 'menu-intro');
+        intro.textContent = entry.body;
+      }
+      if (typeof entry.linkLabel !== 'string' || !entry.linkLabel || typeof entry.linkUrl !== 'string') return;
+      let url;
+      try { url = new URL(entry.linkUrl); } catch { return; }
+      if (url.protocol !== 'https:' || url.username || url.password) return;
+      const row = document.createElement('p');
+      const link = document.createElement('a');
+      link.href = url.href;
+      link.textContent = entry.linkLabel;
+      row.appendChild(link);
+      (intro || heading).after(row);
+    });
+  }
+
   renderGallery();
   if (location.protocol === 'https:' || location.protocol === 'http:') {
     fetch('./contenu.json?version=' + Math.floor(Date.now() / 60000), {cache: 'no-cache'})
@@ -451,6 +481,7 @@
       })
       .then(data => {
         if (!Array.isArray(data)) throw new Error('Format invalide');
+        renderMenuUpdates(data);
         entries = data.filter(entry => entry && entry.published === true &&
           typeof entry.title === 'string' && typeof entry.body === 'string' &&
           (entry.kind === 'event' || entry.kind === 'comment' ||
